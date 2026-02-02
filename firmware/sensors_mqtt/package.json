@@ -1,0 +1,19 @@
+{
+    "name": "mqtt-db-inserter",
+    "version": "1.0.0",
+    "description": "MQTT to Backend API forwarder",
+    "main": "mqtt-db-inserter.ts",
+    "type": "module",
+    "scripts": {
+        "start": "tsx mqtt-db-inserter.ts"
+    },
+    "dependencies": {
+        "dotenv": "^17.2.3",
+        "mqtt": "^5.14.1"
+    },
+    "devDependencies": {
+        "@types/node": "^24.9.1",
+        "tsx": "^4.20.6",
+        "typescript": "^5.9.3"
+    }
+}

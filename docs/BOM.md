@@ -1,0 +1,37 @@
+## Bill Of Materials
+
+|  #  | Item                                    | Purpose                                                                                                                                                            | Supported Protocol(s)      | Type     | Consumer / Dev | Quantity | Priority         | Already Have |
+| :-: | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------- | -------- | -------------- | :------: | :--------------- | :----------: |
+|  1  | **Raspberry Pi**                        | - MQTT broker server<br>- Thread border router (nRF52840 DK lacks Wi-Fi)<br>- Zigbee controller (EFR32xG24 lacks Wi-Fi)<br>- Z-Wave controller<br>- Hotspot/router | n/a                        | Dev      | Dev            |    5     | **0 (Critical)** |      No      |
+|  2  | **Storage computer**                    | Backend and storage server (≥100GB storage, ≥8GB RAM)                                                                                                              | n/a                        | Dev      | Dev            |    1     | **1 (High)**     |      No      |
+|  3  | **Hypervisor computer**                 | Virtual routers & simulated IoT devices (≥50GB storage, ≥16GB RAM)                                                                                                 | n/a                        | Dev      | Dev            |    1     | **1 (High)**     |      No      |
+|  4  | **USB Hub (11 ports)**                  | Power source for ESP32s, RPis, and dev boards (≥10 devices simultaneously)                                                                                         | n/a                        | Dev      | Dev            |    1     | **2 (Moderate)** |      No      |
+|  5  | **Hue Smart Plug**                      | Extends Zigbee mesh network as a repeater                                                                                                                          | Zigbee                     | Consumer | Consumer       |    1     | **0 (Critical)** |      No      |
+|  6  | **SONOFF Motion Sensor**                | Detects motion/no motion (binary state)                                                                                                                            | Zigbee                     | Consumer | Consumer       |    1     | **0 (Critical)** |      No      |
+|  7  | **Zigbee Smart Bulbs**                  | Reports on/off status, brightness, and color temperature                                                                                                           | Zigbee                     | Consumer | Consumer       |    1     | **0 (Critical)** |      No      |
+|  8  | **Aqara Temp & Humidity Sensor**        | Reports temperature and humidity                                                                                                                                   | Zigbee                     | Consumer | Consumer       |    1     | **0 (Critical)** |      No      |
+|  9  | **Aqara Door & Window Sensor**          | Reports door/window open/closed status                                                                                                                             | Zigbee                     | Consumer | Consumer       |    1     | **0 (Critical)** |      No      |
+| 10  | **EFR32xG24 Pro Kit +10 dBm**           | Manages Zigbee wireless traffic                                                                                                                                    | Zigbee                     | Consumer | Consumer       |    1     | n/a              |     Yes      |
+| 11  | **Dragino LoRaWAN Door Sensor (US915)** | Reports door/window open/closed status                                                                                                                             | LoRaWAN                    | Consumer | Consumer       |    1     | **1 (High)**     |      No      |
+| 12  | **Dragino LHT65N-E5 LoRaWAN Sensor**    | Reports temperature, humidity, and illuminance                                                                                                                     | LoRaWAN                    | Consumer | Consumer       |    1     | **1 (High)**     |      No      |
+| 13  | **Dragino LA66 USB Adapter v2**         | Enables LoRaWAN connectivity on computer                                                                                                                           | LoRaWAN                    | Consumer | Consumer       |    1     | **1 (High)**     |      No      |
+| 14  | **nRF52840 Dongle** (IoT device)        | Acts as secondary IoT device (cheaper option)                                                                                                                      | Thread                     | Consumer | Consumer       |    1     | **2 (Moderate)** |      No      |
+| 15  | **nRF52840 Dongle** (Co-processor)      | Acts as radio co-processor                                                                                                                                         | Thread                     | Dev      | Dev            |    1     | n/a              |     Yes      |
+| 16  | **nRF52840 Development Kit**            | Thread router and edge device/sensor                                                                                                                               | Thread                     | Dev      | Dev            |    2     | n/a              |     Yes      |
+| 17  | **MH-Z19B CO2 Sensor**                  | Detects CO2 levels and reports via MQTT                                                                                                                            | MQTT                       | Dev      | Dev            |    1     | n/a              |     Yes      |
+| 18  | **BH1750 Light Sensor**                 | Measures light in lux and reports via MQTT                                                                                                                         | MQTT                       | Dev      | Dev            |    1     | n/a              |     Yes      |
+| 19  | **BME680 Environmental Sensor**         | Detects gas, pressure, humidity, and temperature                                                                                                                   | MQTT                       | Dev      | Dev            |    1     | n/a              |     Yes      |
+| 20  | **ESP32**                               | Connects sensors (BME680, BH1750, MH-Z19) to MQTT broker (Wi-Fi)                                                                                                   | MQTT                       | Dev      | Dev            |    18    | n/a              |     Yes      |
+| 21  | **Philips Hue Bridge**                  | Not currently used                                                                                                                                                 | Bluetooth / Zigbee / Wi-Fi | Consumer | Consumer       |    1     | n/a              |     Yes      |
+
+---
+
+### Priority Index Legend
+
+| Priority | Meaning    |
+| :------: | ---------- |
+|  **0**   | Critical   |
+|  **1**   | High       |
+|  **2**   | Moderate   |
+|  **3**   | Low        |
+|  **4**   | Negligible |

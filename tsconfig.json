@@ -1,0 +1,19 @@
+{
+    "compilerOptions": {
+        "moduleDetection": "force",
+        "module": "ESNext",
+        "moduleResolution": "Bundler",
+        "target": "ES2022",
+        "lib": ["ES2022"],
+        "resolveJsonModule": true,
+        "allowJs": false,
+        "esModuleInterop": true,
+        "isolatedModules": true,
+        "strict": true,
+        "skipLibCheck": true,
+        "types": ["node"],
+        "noEmit": true
+    },
+    "include": ["backend/**/*.ts"],
+    "exclude": ["node_modules"]
+}

@@ -1,0 +1,11 @@
+# Ignore all files in the uploads directory and subdirectories
+*
+# But keep the .gitignore file itself
+!.gitignore
+# Keep the subdirectory structure
+!incoming/
+!processing/
+!failed/
+!incoming/.gitkeep
+!processing/.gitkeep
+!failed/.gitkeep

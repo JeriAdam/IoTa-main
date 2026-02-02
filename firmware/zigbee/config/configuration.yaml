@@ -1,0 +1,33 @@
+# Zigbee2MQTT Configuration
+# Connecting EFR32xG24 Coordinator to Raspberry Pi
+
+mqtt:
+    base_topic: zigbee2mqtt
+    server: mqtt://localhost:1883
+
+serial:
+    port: /dev/ttyACM0
+    adapter: ember
+    baudrate: 115200
+
+frontend:
+    enabled: true
+    port: 8080
+    host: 0.0.0.0
+
+advanced:
+    log_level: info
+    log_output:
+        - console
+        - file
+    network_key: [146, 160, 67, 183, 58, 254, 14, 193, 102, 168, 70, 6, 244, 222, 208, 10]
+    pan_id: 42764
+    channel: 11
+
+availability:
+    enabled: true
+
+device_options:
+    retain: true
+
+version: 4

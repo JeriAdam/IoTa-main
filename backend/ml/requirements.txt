@@ -1,0 +1,11 @@
+torch>=1.12.0
+torch-geometric
+numpy
+pandas
+scikit-learn
+sqlalchemy
+psycopg2-binary
+joblib
+python-dotenv
+tqdm
+xgboost

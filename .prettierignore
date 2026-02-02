@@ -1,0 +1,7 @@
+**/.vscode
+hypervisor/firmware/
+hypervisor/router_vms/
+CICFlowMeter/
+CICFlowMeter/
+uploads/
+*.py

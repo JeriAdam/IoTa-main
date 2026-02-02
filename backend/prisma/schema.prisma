@@ -1,0 +1,354 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Device {
+  device_id   String          @id @db.VarChar(36)
+  device_name String          @db.VarChar(100)
+  device_type String?         @db.VarChar(50)
+  protocol    String?         @db.VarChar(50)
+  location    String?         @db.VarChar(100)
+  readings    SensorReading[]
+
+  @@map("devices")
+}
+
+model SensorReading {
+  reading_id    BigInt   @default(autoincrement())
+  device_id     String   @db.VarChar(36)
+  timestamp     DateTime @default(now()) @db.Timestamptz(6)
+  protocol      String?  @db.VarChar(20)
+  active_status Boolean?
+  metric_name   String   @db.VarChar(50)
+  metric_value  Float?
+  unit          String?  @db.VarChar(20)
+  device        Device   @relation(fields: [device_id], references: [device_id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([reading_id, timestamp])
+  @@index([timestamp(sort: Desc)])
+  @@map("sensor_readings")
+}
+
+model FlowFeatures {
+  id                       Int      @default(autoincrement())
+  timestamp                DateTime @default(now()) @db.Timestamptz(6)
+  flow_id                  String?  @db.VarChar(255)
+  src_ip                   String?  @db.VarChar(45)
+  src_port                 Int?
+  dst_ip                   String?  @db.VarChar(45)
+  dst_port                 Int?
+  protocol                 Int?
+  flow_duration            BigInt?
+  total_fwd_packets        Int?
+  total_bwd_packets        Int?
+  total_length_fwd_packets BigInt?
+  total_length_bwd_packets BigInt?
+  fwd_packet_length_max    Int?
+  fwd_packet_length_min    Int?
+  fwd_packet_length_mean   Float?
+  fwd_packet_length_std    Float?
+  bwd_packet_length_max    Int?
+  bwd_packet_length_min    Int?
+  bwd_packet_length_mean   Float?
+  bwd_packet_length_std    Float?
+  flow_bytes_per_s         Float?
+  flow_packets_per_s       Float?
+  flow_iat_mean            Float?
+  flow_iat_std             Float?
+  flow_iat_max             BigInt?
+  flow_iat_min             BigInt?
+  fwd_iat_total            BigInt?
+  fwd_iat_mean             Float?
+  fwd_iat_std              Float?
+  fwd_iat_max              BigInt?
+  fwd_iat_min              BigInt?
+  bwd_iat_total            BigInt?
+  bwd_iat_mean             Float?
+  bwd_iat_std              Float?
+  bwd_iat_max              BigInt?
+  bwd_iat_min              BigInt?
+  fwd_psh_flags            Int?
+  bwd_psh_flags            Int?
+  fwd_urg_flags            Int?
+  bwd_urg_flags            Int?
+  fin_flag_count           Int?
+  syn_flag_count           Int?
+  rst_flag_count           Int?
+  psh_flag_count           Int?
+  ack_flag_count           Int?
+  urg_flag_count           Int?
+  cwe_flag_count           Int?
+  ece_flag_count           Int?
+  fwd_header_length        BigInt?
+  bwd_header_length        BigInt?
+  fwd_packets_per_s        Float?
+  bwd_packets_per_s        Float?
+  packet_length_min        Int?
+  packet_length_max        Int?
+  packet_length_mean       Float?
+  packet_length_std        Float?
+  packet_length_variance   Float?
+  down_up_ratio            Float?
+  average_packet_size      Float?
+  fwd_segment_size_avg     Float?
+  bwd_segment_size_avg     Float?
+  fwd_bytes_bulk_avg       Float?
+  fwd_packets_bulk_avg     Float?
+  fwd_bulk_rate_avg        Float?
+  bwd_bytes_bulk_avg       Float?
+  bwd_packets_bulk_avg     Float?
+  bwd_bulk_rate_avg        Float?
+  subflow_fwd_packets      Int?
+  subflow_fwd_bytes        BigInt?
+  subflow_bwd_packets      Int?
+  subflow_bwd_bytes        BigInt?
+  fwd_init_win_bytes       Int?
+  bwd_init_win_bytes       Int?
+  fwd_act_data_packets     Int?
+  fwd_seg_size_min         Int?
+  active_mean              Float?
+  active_std               Float?
+  active_max               BigInt?
+  active_min               BigInt?
+  idle_mean                Float?
+  idle_std                 Float?
+  idle_max                 BigInt?
+  idle_min                 BigInt?
+  label                    String?  @db.VarChar(50)
+
+
+  @@id([id, timestamp])
+  @@index([timestamp(sort: Desc)])
+  @@index([dst_ip], map: "idx_flow_dst_ip")
+  @@index([flow_id], map: "idx_flow_id")
+  @@index([src_ip], map: "idx_flow_src_ip")
+  @@index([timestamp(sort: Desc)], map: "idx_flow_timestamp")
+  @@map("flow_features")
+}
+
+// ============================================================================
+// Zeek Tables - Protocol-specific network analysis
+// ============================================================================
+
+model ZeekConn {
+  id                 BigInt   @default(autoincrement())
+  timestamp          DateTime @default(now()) @db.Timestamptz(6)
+  uid                String   @db.VarChar(100)
+  src_ip             String   @db.VarChar(45)
+  src_port           Int?
+  dst_ip             String   @db.VarChar(45)
+  dst_port           Int?
+  proto              String?  @db.VarChar(20)
+  service            String?  @db.VarChar(50)
+  duration           Float?
+  orig_bytes         BigInt?
+  orig_pkts          BigInt?
+  orig_ip_bytes      BigInt?
+  resp_bytes         BigInt?
+  resp_pkts          BigInt?
+  resp_ip_bytes      BigInt?
+  conn_state         String?  @db.VarChar(20)
+  history            String?  @db.VarChar(100)
+  total_bytes        BigInt?
+  total_pkts         BigInt?
+  bytes_per_second   Float?
+  packets_per_second Float?
+  label              String?  @db.VarChar(50)
+  anomaly_score      Float?
+  missed_bytes       BigInt?
+  tunnel_parents     String[]
+  local_orig         Boolean?
+  local_resp         Boolean?
+
+  @@id([id, timestamp])
+  @@index([timestamp(sort: Desc)], map: "idx_zeek_conn_timestamp")
+  @@index([uid], map: "idx_zeek_conn_uid")
+  @@index([src_ip], map: "idx_zeek_conn_src_ip")
+  @@index([dst_ip], map: "idx_zeek_conn_dst_ip")
+  @@index([service], map: "idx_zeek_conn_service")
+  @@index([proto], map: "idx_zeek_conn_proto")
+  @@map("zeek_conn")
+}
+
+model ZeekHttp {
+  id                BigInt   @default(autoincrement())
+  timestamp         DateTime @default(now()) @db.Timestamptz(6)
+  uid               String   @db.VarChar(100)
+  src_ip            String   @db.VarChar(45)
+  src_port          Int?
+  dst_ip            String   @db.VarChar(45)
+  dst_port          Int?
+  method            String?  @db.VarChar(20)
+  host              String?  @db.VarChar(255)
+  uri               String?
+  referrer          String?
+  user_agent        String?
+  version           String?  @db.VarChar(10)
+  status_code       Int?
+  status_msg        String?  @db.VarChar(100)
+  request_body_len  BigInt?
+  response_body_len BigInt?
+  orig_mime_types   String[]
+  resp_mime_types   String[]
+  orig_fuids        String[]
+  resp_fuids        String[]
+  orig_filenames    String[]
+  resp_filenames    String[]
+  trans_depth       Int?
+  username          String?  @db.VarChar(255)
+  password          String?  @db.VarChar(255)
+  proxied           String[]
+  origin            String?  @db.VarChar(255)
+  tags              String[]
+  info_code         Int?
+  info_msg          String?
+
+  @@id([id, timestamp])
+  @@index([timestamp(sort: Desc)], map: "idx_zeek_http_timestamp")
+  @@index([uid], map: "idx_zeek_http_uid")
+  @@index([host], map: "idx_zeek_http_host")
+  @@index([uri], map: "idx_zeek_http_uri")
+  @@index([status_code], map: "idx_zeek_http_status")
+  @@index([method], map: "idx_zeek_http_method")
+  @@map("zeek_http")
+}
+
+model ZeekDns {
+  id          BigInt   @default(autoincrement())
+  timestamp   DateTime @default(now()) @db.Timestamptz(6)
+  uid         String   @db.VarChar(100)
+  src_ip      String   @db.VarChar(45)
+  src_port    Int?
+  dst_ip      String   @db.VarChar(45)
+  dst_port    Int?
+  proto       String?  @db.VarChar(20)
+  trans_id    Int?
+  query       String?  @db.VarChar(255)
+  qtype       Int?
+  qtype_name  String?  @db.VarChar(20)
+  qclass      Int?
+  qclass_name String?  @db.VarChar(20)
+  rcode       Int?
+  rcode_name  String?  @db.VarChar(50)
+  answers     String[]
+  ttls        Int[]
+  rejected    Boolean?
+  aa          Boolean?
+  tc          Boolean?
+  rd          Boolean?
+  ra          Boolean?
+  z           Int?
+  rtt         Float?
+
+  @@id([id, timestamp])
+  @@index([timestamp(sort: Desc)], map: "idx_zeek_dns_timestamp")
+  @@index([uid], map: "idx_zeek_dns_uid")
+  @@index([query], map: "idx_zeek_dns_query")
+  @@index([qtype_name], map: "idx_zeek_dns_qtype")
+  @@index([rcode_name], map: "idx_zeek_dns_rcode")
+  @@index([src_ip], map: "idx_zeek_dns_src_ip")
+  @@map("zeek_dns")
+}
+
+model ZeekSsl {
+  id                    BigInt   @default(autoincrement())
+  timestamp             DateTime @default(now()) @db.Timestamptz(6)
+  uid                   String   @db.VarChar(100)
+  src_ip                String   @db.VarChar(45)
+  src_port              Int?
+  dst_ip                String   @db.VarChar(45)
+  dst_port              Int?
+  version               String?  @db.VarChar(20)
+  cipher                String?  @db.VarChar(100)
+  curve                 String?  @db.VarChar(50)
+  server_name           String?  @db.VarChar(255)
+  sni_matches_cert      Boolean?
+  cert_chain_fps        String[]
+  client_cert_chain_fps String[]
+  established           Boolean?
+  resumed               Boolean?
+  next_protocol         String?  @db.VarChar(50)
+  ssl_history           String?  @db.VarChar(100)
+  last_alert            String?  @db.VarChar(50)
+
+  @@id([id, timestamp])
+  @@index([timestamp(sort: Desc)], map: "idx_zeek_ssl_timestamp")
+  @@index([uid], map: "idx_zeek_ssl_uid")
+  @@index([server_name], map: "idx_zeek_ssl_server_name")
+  @@index([version], map: "idx_zeek_ssl_version")
+  @@index([established], map: "idx_zeek_ssl_established")
+  @@map("zeek_ssl")
+}
+
+model ZeekMqttConnect {
+  id             BigInt   @default(autoincrement())
+  timestamp      DateTime @default(now()) @db.Timestamptz(6)
+  uid            String   @db.VarChar(100)
+  src_ip         String   @db.VarChar(45)
+  src_port       Int?
+  dst_ip         String   @db.VarChar(45)
+  dst_port       Int?
+  proto_name     String?  @db.VarChar(20)
+  proto_version  String?  @db.VarChar(10)
+  client_id      String?  @db.VarChar(255)
+  connect_status String?  @db.VarChar(50)
+  will_topic     String?  @db.VarChar(255)
+  will_payload   String?
+
+  @@id([id, timestamp])
+  @@index([timestamp(sort: Desc)], map: "idx_zeek_mqtt_connect_timestamp")
+  @@index([uid], map: "idx_zeek_mqtt_connect_uid")
+  @@index([client_id], map: "idx_zeek_mqtt_connect_client_id")
+  @@index([src_ip], map: "idx_zeek_mqtt_connect_src_ip")
+  @@map("zeek_mqtt_connect")
+}
+
+model ZeekMqttPublish {
+  id          BigInt   @default(autoincrement())
+  timestamp   DateTime @default(now()) @db.Timestamptz(6)
+  uid         String   @db.VarChar(100)
+  src_ip      String   @db.VarChar(45)
+  src_port    Int?
+  dst_ip      String   @db.VarChar(45)
+  dst_port    Int?
+  from_client Boolean?
+  topic       String?  @db.VarChar(255)
+  payload     String?
+  payload_len Int?
+  qos         Int?
+  retain      Boolean?
+  status      String?  @db.VarChar(50)
+
+  @@id([id, timestamp])
+  @@index([timestamp(sort: Desc)], map: "idx_zeek_mqtt_publish_timestamp")
+  @@index([uid], map: "idx_zeek_mqtt_publish_uid")
+  @@index([topic], map: "idx_zeek_mqtt_publish_topic")
+  @@index([from_client], map: "idx_zeek_mqtt_publish_from_client")
+  @@index([src_ip], map: "idx_zeek_mqtt_publish_src_ip")
+  @@map("zeek_mqtt_publish")
+}
+
+model ZeekMqttSubscribe {
+  id                BigInt   @default(autoincrement())
+  timestamp         DateTime @default(now()) @db.Timestamptz(6)
+  uid               String   @db.VarChar(100)
+  src_ip            String   @db.VarChar(45)
+  src_port          Int?
+  dst_ip            String   @db.VarChar(45)
+  dst_port          Int?
+  topics            String[]
+  qos_levels        Int[]
+  granted_qos_level Int[]
+  ack               Boolean?
+
+  @@id([id, timestamp])
+  @@index([timestamp(sort: Desc)], map: "idx_zeek_mqtt_subscribe_timestamp")
+  @@index([uid], map: "idx_zeek_mqtt_subscribe_uid")
+  @@index([src_ip], map: "idx_zeek_mqtt_subscribe_src_ip")
+  @@map("zeek_mqtt_subscribe")
+}
